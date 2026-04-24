@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · Management Associate · RAKBANK Application</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #f4f6f9;
+    --accent: #003E6B;
+    --accent2: #005A9E;
+    --rak-red: #B01A2E;
+    --rak-dark: #003E6B;
+    --rak-mid: #005A9E;
+    --rak-light: #D6E8F5;
+    --rak-gold: #C8A84B;
+    --muted: #6b6560;
+    --rule: #d4cfc9;
+    --card: #e8edf3;
+    --code: #0a0a0a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--rak-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--rak-gold); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rak-gold); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 50px 70px;
+    position: relative;
+    overflow: hidden;
+    background: var(--rak-dark);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.8;
+  }
+  .hero-ticker {
+    position: absolute;
+    top: 52px;
+    left: 0; right: 0;
+    background: var(--rak-red);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .hero-ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--rak-gold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: normal; color: var(--rak-gold); }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-meta .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+  .hero-meta .pill.live {
+    background: #166534;
+    border-color: #4ade80;
+    color: #4ade80;
+  }
+  .hero-meta .pill.rak {
+    background: rgba(200,168,75,0.15);
+    border-color: var(--rak-gold);
+    color: var(--rak-gold);
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    right: 50px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-hint::before {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: rgba(200,168,75,0.5);
+  }
+
+  .section { padding: 80px 50px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rak-mid);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+  }
+
+  .metrics {
+    background: var(--rak-dark);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #1a3a5c;
+  }
+  .metric-item {
+    background: var(--rak-dark);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: var(--rak-gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-desc {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .jd-match {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #1a3a5c;
+    margin-bottom: 40px;
+  }
+  .jd-pane {
+    background: var(--code);
+    padding: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .jd-pane .pane-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1f2937;
+  }
+  .jd-pane .k { color: #7dd3fc; }
+  .jd-pane .s { color: #fde68a; }
+  .jd-pane .v { color: #c8f5a0; }
+  .jd-pane .c { color: #4b5563; }
+  .jd-pane .tick { color: #4ade80; }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--bg);
+    margin-bottom: 0;
+  }
+  .cert-card {
+    background: var(--bg);
+    padding: 24px 20px;
+    transition: background 0.2s;
+  }
+  .cert-card:hover { background: var(--card); }
+  .cert-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rak-mid);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .cert-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .cert-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .cert-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    padding: 2px 8px;
+    background: var(--ink);
+    color: #4ade80;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+  .cert-badge.preferred { background: var(--rak-mid); color: #fff; }
+  .cert-badge.gold { background: var(--rak-gold); color: #fff; }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+  .tl-item {
+    padding-left: 28px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--rak-gold);
+  }
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--rak-mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tl-role { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+  .tl-co { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border: 1px solid rgba(0,90,158,0.35);
+    color: var(--rak-mid);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tl-points { list-style: none; }
+  .tl-points li {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    padding-left: 16px;
+    position: relative;
+    color: #3a3a3a;
+  }
+  .tl-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--rak-mid);
+    font-size: 0.8rem;
+  }
+  .tl-points li strong { color: var(--ink); }
+  .tl-win {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 3px solid #4ade80;
+    background: rgba(74,222,128,0.06);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: #166534;
+    letter-spacing: 0.04em;
+  }
+
+  .skills-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .skill-group h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 4px 9px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    transition: all 0.15s;
+    cursor: default;
+  }
+  .stag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stag.hot { background: var(--rak-mid); border-color: var(--rak-mid); color: #fff; }
+  .stag.core { background: var(--rak-dark); border-color: var(--rak-dark); color: #fff; }
+  .stag.gold { background: var(--rak-gold); border-color: var(--rak-gold); color: #fff; }
+
+  .select-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #1a3a5c;
+  }
+  .select-card {
+    background: var(--bg);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .select-card:hover { background: var(--card); }
+  .select-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rak-gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .select-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .contact-section {
+    background: var(--rak-dark);
+    padding: 80px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-section h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .contact-section h2 span { color: var(--rak-gold); }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .c-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid #1a3a5c;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .c-link:hover { border-color: var(--rak-gold); background: rgba(200,168,75,0.08); }
+  .c-link .c-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4b5563;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .c-link .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer {
+    background: var(--rak-dark);
+    border-top: 1px solid #1a3a5c;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: #4b5563;
+    letter-spacing: 0.06em;
+  }
+  footer p span { color: var(--rak-gold); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 20px 50px; }
+    .section { padding: 60px 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .jd-match { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-matrix { grid-template-columns: 1fr; }
+    .select-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">George <span>Varughese</span></div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#selective">Programmes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      Data Science · Machine Learning · AI Engineering · Statistical Modelling · Quantitative Finance · Python · SQL · Graph RAG · AI Pipelines · McKinsey Forward · Oxford OxML · HPAIR Harvard · MIT Startup · UAE Government Analytics · RAKBANK Management Associate · Dubai UAE · September 2026 &nbsp;&nbsp; Data Science · Machine Learning · AI Engineering · Statistical Modelling · Quantitative Finance · Python · SQL · Graph RAG · AI Pipelines · McKinsey Forward · Oxford OxML · HPAIR Harvard · MIT Startup · UAE Government Analytics · RAKBANK Management Associate · Dubai UAE · September 2026 &nbsp;&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">Management Associate · RAKBANK · Data &amp; Analytics / Technology &amp; AI · Dubai, UAE · Job ID 339</div>
+    <h1>George<br><em>Varughese</em><br>Data.<br>Ready.</h1>
+    <div class="hero-meta">
+      <span class="pill live">● September 2026 Start</span>
+      <span class="pill rak">RAKBANK Applicant</span>
+      <span class="pill">Dubai, UAE</span>
+      <span class="pill">Own UAE Visa</span>
+      <span class="pill">AWS Certified</span>
+      <span class="pill">B.Tech CSE — IIIT Kottayam</span>
+      <span class="pill">Nov 2025 Graduate</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">7×</div>
+    <div class="metric-desc">Data System Performance<br>Improvement — Live Govt.</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">500+</div>
+    <div class="metric-desc">Live Records — Zero-Disruption<br>Data Recovery</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">World-Competitive Global<br>Programme Selections</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">&lt;2%</div>
+    <div class="metric-desc">Error Rate Achieved<br>from 15% at Start</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section" id="match">
+  <div class="section-label">Programme Alignment</div>
+  <div class="section-title">Every Requirement,<br>Already Delivered</div>
+
+  <p style="font-size:0.92rem; color: var(--muted); max-width:700px; margin-bottom:32px; line-height:1.65;">
+    RAKBANK's Management Associate programme rotations — Data &amp; Analytics, Quantitative Finance, Technology &amp; AI — map directly to active production work across two simultaneous roles in UAE and Saudi Arabia, plus AI engineering experience at a US-culture MIT-founded startup with international delivery.
+  </p>
+
+  <div class="jd-match">
+    <div class="jd-pane">
+      <div class="pane-label">RAKBANK — Programme Requirements</div>
+<span class="c">// Rotation Areas & Requirements</span>
+{
+  <span class="k">"data_analytics"</span>: <span class="s">"Models and insights that drive</span>
+<span class="s">    real business decisions"</span>,
+
+  <span class="k">"quant_finance"</span>: <span class="s">"Risk modelling, credit analytics</span>
+<span class="s">    and strategy"</span>,
+
+  <span class="k">"tech_ai"</span>: <span class="s">"Machine learning, fraud detection</span>
+<span class="s">    and automation"</span>,
+
+  <span class="k">"digital_banking"</span>: <span class="s">"Products used by hundreds</span>
+<span class="s">    of thousands of customers"</span>,
+
+  <span class="k">"from_week_one"</span>: <span class="s">"Ownership of real end-to-end</span>
+<span class="s">    projects from week one"</span>,
+
+  <span class="k">"graduate_profile"</span>: <span class="s">"AI / Data Science / Mathematics</span>
+<span class="s">    / Statistics / Quant Finance</span>
+<span class="s">    GPA 3.5+ or 2:1 and above"</span>
+}
+    </div>
+    <div class="jd-pane">
+      <div class="pane-label">George Varughese — Live Evidence Mapping</div>
+<span class="c">// Confirmed: performing all in production</span>
+{
+  <span class="k">"data_analytics"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — LIVE</span>
+  <span class="c">  // Quantitative data pipelines + analytics</span>
+  <span class="c">  // for UAE &amp; Saudi govt. clients — 7× uplift</span>
+
+  <span class="k">"quant_finance"</span>: <span class="tick">✓</span> <span class="v">EMDAD — PRODUCTION</span>
+  <span class="c">  // Statistical validation frameworks,</span>
+  <span class="c">  // error rate from 15% → &lt;2%, 500+ records</span>
+
+  <span class="k">"tech_ai"</span>: <span class="tick">✓</span> <span class="v">MAURA (MIT) — PRODUCTION</span>
+  <span class="c">  // Graph RAG ML systems from scratch —</span>
+  <span class="c">  // no codebase, full ownership, MIT startup</span>
+
+  <span class="k">"digital_banking"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — ACTIVE</span>
+  <span class="c">  // Live data infrastructure for enterprise</span>
+  <span class="c">  // govt. clients at scale — UAE + KSA</span>
+
+  <span class="k">"from_week_one"</span>: <span class="tick">✓</span> <span class="v">EVERY ROLE</span>
+  <span class="c">  // Sole analyst on zero-disruption live</span>
+  <span class="c">  // government system recovery — week one</span>
+
+  <span class="k">"graduate_profile"</span>: <span class="tick">✓</span> <span class="v">B.TECH CSE — NOV 2025</span>
+  <span class="c">  // ML · Statistics · Quant Methods · DB</span>
+  <span class="c">  // McKinsey · Oxford OxML · Harvard HPAIR</span>
+}
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="background: var(--card);">
+  <div class="section-label">Career Track</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present</div>
+      <div class="tl-role">Data & AI Engineer</div>
+      <div class="tl-co">Reach Group · Dubai, UAE · Full-Time</div>
+      <div class="tl-dept">Data Analytics · AI Automation · Government &amp; Enterprise Clients · UAE &amp; Saudi Arabia</div>
+      <ul class="tl-points">
+        <li><strong>Quantitative data pipeline engineering</strong> — build and maintain statistical data pipelines and AI automation workflows for UAE and Saudi government clients; implement data validation logic, transformation frameworks, and quality monitoring across live production datasets of 500+ active records.</li>
+        <li><strong>AI systems and machine learning automation</strong> — design and deploy intelligent automation workflows integrating ML-informed pattern recognition; reduce manual analytical overhead by 40% through data-driven process re-engineering.</li>
+        <li><strong>Quantitative performance improvement</strong> — delivered 7× system performance improvement for a UAE government client through data architecture re-design; applied statistical root-cause analysis and quantitative validation frameworks to identify and eliminate systemic data inefficiencies.</li>
+        <li><strong>Analytics communication to senior stakeholders</strong> — translate complex quantitative findings and data system states into structured executive reports for senior government and corporate decision-makers; produce architecture documentation and handover materials.</li>
+        <li><strong>Infrastructure re-architecture</strong> — designed and implemented infrastructure improvements reducing reporting overhead by 40% through automated data pipelines and analytical tooling.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× data performance uplift + 40% reporting overhead reduction for UAE government client — live analytics infrastructure maintained across UAE and Saudi Arabia</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present</div>
+      <div class="tl-role">Quantitative Systems Lead (Sole Technical Lead)</div>
+      <div class="tl-co">Emdad Human Resources Company · Riyadh, KSA · Full-Time</div>
+      <div class="tl-dept">Data Recovery · Quantitative Analytics · Saudi Government Infrastructure</div>
+      <ul class="tl-points">
+        <li><strong>Mission-critical data system recovery</strong> — deployed as sole analyst on a live government data infrastructure failure: 500+ active records, 15% data error rate, no documentation, active production use, zero service disruption SLA. Applied systematic quantitative root-cause analysis to identify three distinct error categories.</li>
+        <li><strong>Statistical data quality engineering</strong> — rebuilt data validation, reconciliation, and transformation logic from scratch; applied statistical integrity checks and quantitative frameworks to reduce system error rate from 15% to under 2% across the full live dataset.</li>
+        <li><strong>SOP authoring and monitoring framework</strong> — authored monitoring runbooks, data quality SOPs, and operational procedures from scratch; established ongoing quantitative maintenance protocols adopted by the full operational team.</li>
+        <li><strong>Quantitative reporting and documentation</strong> — produced incident analysis reports, root-cause quantitative documentation, and post-recovery architecture diagrams ensuring all analytical findings are fully auditable and transferable.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× data quality improvement — live government system fully recovered as sole analyst, zero service disruption, error rate from 15% to &lt;2%</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Jun 2024 – Apr 2025</div>
+      <div class="tl-role">AI Systems Engineer (Internship)</div>
+      <div class="tl-co">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+      <div class="tl-dept">Machine Learning · AI Infrastructure · US Company Culture · International Collaboration</div>
+      <ul class="tl-points">
+        <li><strong>Production ML system development</strong> — built Graph RAG (retrieval-augmented generation) AI inference systems and data pipelines from first principles inside a US-headquartered MIT-founded AI startup; no existing codebase, no documentation, full technical ownership from zero.</li>
+        <li><strong>AI data infrastructure</strong> — designed and maintained production data pipelines supporting AI model inference at scale; applied data architecture principles to ensure pipeline reliability, model input quality, and system observability.</li>
+        <li><strong>Cross-cultural international delivery</strong> — coordinated with stakeholders across UAE, Sweden, and the USA; operated to US engineering standards, systematic documentation discipline, and analytical rigour consistent with McKinsey and Oxford programme selection criteria.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Production ML systems and data infrastructure delivered inside a US-culture MIT-heritage startup — full ownership, international collaboration, AI-first engineering from zero</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications">
+  <div class="section-label">Qualifications</div>
+  <div class="section-title">Certifications —<br>All Active</div>
+  <p style="font-size:0.88rem; color: var(--muted); max-width:660px; margin-bottom:32px; line-height:1.65;">
+    Certifications spanning cloud infrastructure, AI, and data systems — all directly relevant to RAKBANK's Data &amp; Analytics, Technology &amp; AI, and Digital Banking rotations.
+  </p>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-org">Amazon Web Services</span>
+      <div class="cert-name">AWS Cloud Practitioner</div>
+      <div class="cert-desc">Cloud infrastructure and architecture — foundational for understanding cloud-backed data analytics and AI platform architecture at scale</div>
+      <span class="cert-badge preferred">Cloud · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Microsoft</span>
+      <div class="cert-name">Azure Fundamentals AZ-900</div>
+      <div class="cert-desc">Azure cloud services and infrastructure — directly relevant to RAKBANK's cloud-first digital banking and data analytics platform</div>
+      <span class="cert-badge preferred">Azure · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Google</span>
+      <div class="cert-name">IT Support Certificate</div>
+      <div class="cert-desc">End-to-end systems and IT support fundamentals — underpins technical infrastructure understanding for data and AI engineering delivery</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Axelos / ITIL</span>
+      <div class="cert-name">ITIL Foundation</div>
+      <div class="cert-desc">IT service management, incident management, and change processes — relevant to RAKBANK's Risk &amp; Compliance and Operations rotations</div>
+      <span class="cert-badge gold">ITIL · Active</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" style="background: var(--card);">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills Matrix</div>
+  <div class="skills-matrix">
+    <div class="skill-group">
+      <h3>Data & Analytics</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Python</span>
+        <span class="stag hot">SQL (MSSQL/PostgreSQL)</span>
+        <span class="stag hot">Statistical Modelling</span>
+        <span class="stag hot">Data Pipeline Engineering</span>
+        <span class="stag hot">Data Quality Frameworks</span>
+        <span class="stag core">ETL Design</span>
+        <span class="stag core">Root-Cause Analysis</span>
+        <span class="stag">Data Validation</span>
+        <span class="stag">Power BI</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>AI & Machine Learning</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Machine Learning</span>
+        <span class="stag hot">Graph RAG Systems</span>
+        <span class="stag hot">AI Inference Pipelines</span>
+        <span class="stag hot">LLM Integration</span>
+        <span class="stag core">Prompt Engineering</span>
+        <span class="stag core">AI Automation</span>
+        <span class="stag gold">Oxford OxML — ML Theory</span>
+        <span class="stag">AI Builder</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Quantitative & Mathematical</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Statistical Analysis</span>
+        <span class="stag hot">Probability & Stochastics</span>
+        <span class="stag hot">Quantitative Methods</span>
+        <span class="stag hot">Pattern Recognition</span>
+        <span class="stag core">Data Integrity Frameworks</span>
+        <span class="stag core">Quantitative Reporting</span>
+        <span class="stag">Risk Frameworks</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Engineering & Delivery</h3>
+      <div class="skill-tags">
+        <span class="stag hot">JavaScript</span>
+        <span class="stag hot">REST / Web API</span>
+        <span class="stag hot">Cloud (AWS · Azure)</span>
+        <span class="stag hot">Technical Documentation</span>
+        <span class="stag core">SOP Authoring</span>
+        <span class="stag core">Stakeholder Reporting</span>
+        <span class="stag">Git</span>
+        <span class="stag">Power Automate</span>
+        <span class="stag">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTIVE PROGRAMMES -->
+<section class="section" id="selective">
+  <div class="section-label">Global Selection · Analytical Calibre</div>
+  <div class="section-title">Programmes &<br>Achievements</div>
+  <div class="select-grid">
+    <div class="select-card">
+      <span class="select-org">McKinsey &amp; Company</span>
+      <h3>Forward Programme 2025</h3>
+      <p>Selected from worldwide candidates on analytical capability and growth mindset. McKinsey's competitive leadership and problem-solving programme — reflects the consulting-grade quantitative thinking and structured analytical delivery RAKBANK's MA programme requires from its associates.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">University of Oxford</span>
+      <h3>OxML Machine Learning Summer School 2025</h3>
+      <p>Accepted to Oxford's competitive ML Summer School from worldwide applicants — rigorous machine learning, statistical modelling, and generative AI programme. Directly informs AI engineering, quantitative modelling, and data analytics thinking for RAKBANK's Technology &amp; AI and Data rotations.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">Harvard University</span>
+      <h3>HPAIR Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — on leadership, academic merit, and cross-cultural engagement. Reflects the high-calibre associate profile that RAKBANK's Management Associate programme is designed to develop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="background: var(--card); padding-top: 0; padding-bottom: 80px;">
+  <div class="section-label">Academic Foundation</div>
+  <div class="section-title">Education</div>
+  <div style="padding-left: 28px; border-left: 2px solid var(--rule);">
+    <div class="tl-date">2021 – November 2025</div>
+    <div class="tl-role">B.Tech, Computer Science &amp; Engineering</div>
+    <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam · High Academic Performer</div>
+    <div style="margin-top: 12px;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.9;">
+        Machine Learning &nbsp;·&nbsp; Statistical Methods &nbsp;·&nbsp; Probability &amp; Stochastic Processes &nbsp;·&nbsp; Quantitative Methods &nbsp;·&nbsp; Data Structures &amp; Algorithms &nbsp;·&nbsp; Database Systems &nbsp;·&nbsp; Computer Architecture &nbsp;·&nbsp; Networks &nbsp;·&nbsp; Cryptography
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Every<br><span>Rotation.</span><br>Already<br>Proven.</h2>
+    <p style="color:#9ca3af; font-size:0.85rem; margin-top:20px; line-height:1.6; max-width:380px;">
+      Dubai-based, own UAE visa, available September 2026. The RAKBANK Management Associate programme is not an aspiration — it is the right environment for a candidate who is already delivering at associate standard in live production, and who brings McKinsey, Oxford, and Harvard credentials to back it.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/georgevjr03</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location &amp; Availability</span>
+        <span class="c-val">Dubai, UAE — Own Visa — September 2026 Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese  ·  <span>Management Associate Application · RAKBANK Dubai</span>  ·  Job ID 339  ·  April 2026</p>
+</footer>
+</body>
+</html>
